@@ -13,7 +13,9 @@ npm run dev
 
 ## Before you share the link
 
-Set `VITE_SITE_URL` to the public address when building (see `.env.example`), so that WhatsApp and other apps can show the preview image. Vercel and Netlify provide the address automatically.
+Every push to `main` deploys to GitHub Pages, with the preview image already set up.
+
+On another host, set `VITE_SITE_URL` to the public address when building (see `.env.example`), so that WhatsApp and other apps can show the preview image. Vercel and Netlify provide the address automatically.
 
 ## Where things are
 
