@@ -3,6 +3,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { Menu, Pause, Play, RotateCcw, Share2, Volume2, VolumeX, X } from 'lucide-react'
 import { SECTIONS, SENDER, SHARE_TEXT } from '../lib/content'
 import { scrollToSection } from '../lib/scroll'
+import Logo from './Logo'
 
 const ICON_BUTTON =
   'inline-flex size-11 items-center justify-center rounded-full text-warm transition-colors duration-300 hover:bg-white/10 hover:text-champagne'
@@ -64,9 +65,9 @@ export default function Header({ music, onMusic, effects, onEffects, onShare, on
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 md:px-6 md:pt-5">
-      <div className="glass mx-auto flex max-w-6xl items-center justify-between rounded-full bg-ink/50 py-1.5 pr-1.5 pl-5 md:pl-6">
-        <a href="#top" className="py-2 font-letter text-xl text-champagne italic">
-          {SENDER}
+      <div className="glass mx-auto flex max-w-6xl items-center justify-between rounded-full bg-ink/50 py-1.5 px-1.5">
+        <a href="#top" aria-label={`${SENDER}, back to the top`} className="rounded-full">
+          <Logo className="size-11" />
         </a>
 
         <nav aria-label="Sections" className="hidden lg:block">
