@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
-import { Menu, Pause, Play, RotateCcw, Share2, Volume2, VolumeX, X } from 'lucide-react'
+import { Menu, RotateCcw, Share2, Volume2, VolumeX, X } from 'lucide-react'
 import { SECTIONS, SENDER, SHARE_TEXT } from '../lib/content'
 import { scrollToSection } from '../lib/scroll'
 import Logo from './Logo'
@@ -8,33 +8,7 @@ import Logo from './Logo'
 const ICON_BUTTON =
   'inline-flex size-11 items-center justify-center rounded-full text-warm transition-colors duration-300 hover:bg-white/10 hover:text-champagne'
 
-function MusicButton({ playing, onToggle }) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-label={playing ? 'Pause music' : 'Play music'}
-      title={playing ? 'Pause music' : 'Play music'}
-      className="inline-flex h-11 items-center gap-2.5 rounded-full px-4 text-sm font-medium text-warm transition-colors duration-300 hover:bg-white/10 hover:text-champagne"
-    >
-      {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
-      <span aria-hidden="true">Music</span>
-      {playing && (
-        <span aria-hidden="true" className="flex h-3.5 items-end gap-[3px]">
-          {[0, 0.35, 0.15].map((delay) => (
-            <span
-              key={delay}
-              className="music-bar h-full w-[2px] rounded bg-champagne"
-              style={{ animationDelay: `${-delay}s` }}
-            />
-          ))}
-        </span>
-      )}
-    </button>
-  )
-}
-
-export default function Header({ music, onMusic, effects, onEffects, onShare, onReplay }) {
+export default function Header({ effects, onEffects, onShare, onReplay }) {
   const [open, setOpen] = useState(false)
   const dialog = useRef(null)
   const menuButton = useRef(null)
@@ -86,13 +60,12 @@ export default function Header({ music, onMusic, effects, onEffects, onShare, on
         </nav>
 
         <div className="flex items-center">
-          <MusicButton playing={music} onToggle={onMusic} />
           <button
             type="button"
             onClick={onEffects}
             aria-label={effectsLabel}
             title={effectsLabel}
-            className={`${ICON_BUTTON} max-lg:hidden`}
+            className={ICON_BUTTON}
           >
             <EffectsIcon size={18} aria-hidden="true" />
           </button>
@@ -163,7 +136,6 @@ export default function Header({ music, onMusic, effects, onEffects, onShare, on
               </nav>
               <div className="flex flex-col items-start border-t border-champagne/20 pt-5">
                 {[
-                  { icon: EffectsIcon, label: effectsLabel, run: onEffects },
                   { icon: Share2, label: 'Share this greeting', run: () => leave(() => onShare(SHARE_TEXT)) },
                   { icon: RotateCcw, label: 'Watch it again', run: () => leave(onReplay) },
                 ].map(({ icon: Icon, label, run }) => (

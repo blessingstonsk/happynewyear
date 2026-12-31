@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from 'framer-motion'
 import Closing from './components/Closing'
 import CursorGlow from './components/CursorGlow'
@@ -12,26 +12,11 @@ import { audio } from './lib/audio'
 import { share } from './lib/share'
 
 export default function App() {
-  const [music, setMusic] = useState(false)
   const [effects, setEffects] = useState(false)
   const [toast, setToast] = useState('')
   const [showing, setShowing] = useState(0)
   const [curtain, setCurtain] = useState(false)
   const toastTimer = useRef(0)
-
-  useEffect(() => () => audio.pause(), [])
-
-  const onMusic = () => {
-    if (music) audio.pause()
-    else audio.play()
-    setMusic(audio.playing)
-  }
-
-  // Let the song play on its own, without ours underneath.
-  const onSong = () => {
-    audio.pause()
-    setMusic(false)
-  }
 
   const onEffects = () => setEffects(audio.setEffects(!effects))
 
@@ -56,8 +41,6 @@ export default function App() {
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
         <Header
-          music={music}
-          onMusic={onMusic}
           effects={effects}
           onEffects={onEffects}
           onShare={onShare}
@@ -68,7 +51,7 @@ export default function App() {
           <Message />
           <Wishes onShare={onShare} />
           <Possibilities />
-          <Closing onShare={onShare} onReplay={onReplay} onSong={onSong} />
+          <Closing onShare={onShare} onReplay={onReplay} />
         </main>
         <GoldDust />
         <CursorGlow />

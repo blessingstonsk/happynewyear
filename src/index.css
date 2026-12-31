@@ -145,17 +145,6 @@
   opacity: 0.95;
 }
 
-.music-bar {
-  animation: bar 0.9s ease-in-out infinite alternate;
-  transform-origin: bottom;
-}
-
-@keyframes bar {
-  from {
-    transform: scaleY(0.3);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

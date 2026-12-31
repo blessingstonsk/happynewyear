@@ -12,12 +12,6 @@ export const SECTIONS = [
 export const SHARE_TEXT =
   'Happy New Year 2027! A new year. A new chapter. Endless possibilities. With love and best wishes, Sunil Kumar'
 
-export const SONG = {
-  title: 'Man in the Mirror',
-  artist: 'Michael Jackson',
-  url: 'https://www.youtube.com/watch?v=PivWY9wn5ps',
-}
-
 export const WISHES = [
   {
     title: 'Happiness',

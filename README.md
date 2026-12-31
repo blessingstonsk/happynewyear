@@ -22,6 +22,6 @@ On another host, set `VITE_SITE_URL` to the public address when building (see `.
 - `src/lib/content.js`: name, wishes and share text
 - `src/components/`: one file per section, plus shared pieces
 - `src/lib/sky.js`: the fireworks, stars and water (canvas)
-- `src/lib/audio.js`: the music, "Auld Lang Syne" (traditional), and firework sounds, synthesised in the browser
+- `src/lib/audio.js`: the firework sounds, synthesised in the browser
 
 Sound never starts on its own, and the site respects the visitor's reduced-motion setting.

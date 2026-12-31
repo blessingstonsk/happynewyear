@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
-import { Music2, RotateCcw, Share2 } from 'lucide-react'
-import { SENDER, SHARE_TEXT, SONG } from '../lib/content'
+import { RotateCcw, Share2 } from 'lucide-react'
+import { SENDER, SHARE_TEXT } from '../lib/content'
 import GoldButton from './GoldButton'
 import NightSky from './NightSky'
 import Reveal from './Reveal'
 
-export default function Closing({ onShare, onReplay, onSong }) {
+export default function Closing({ onShare, onReplay }) {
   const section = useRef(null)
   const sky = useRef(null)
   const inView = useInView(section, { amount: 0.3 })
@@ -18,7 +18,7 @@ export default function Closing({ onShare, onReplay, onSong }) {
       tabIndex={-1}
       aria-labelledby="closing-title"
       className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-[radial-gradient(120%_70%_at_50%_85%,#16224d_0%,#0a1130_40%,#05070f_80%)] outline-none"
-      onClick={(e) => !e.target.closest('a, button') && sky.current?.launchAt(e.clientX, e.clientY)}
+      onClick={(e) => !e.target.closest('button') && sky.current?.launchAt(e.clientX, e.clientY)}
     >
       <div className="absolute inset-0 -z-10">
         <NightSky ref={sky} active={inView} />
@@ -63,16 +63,6 @@ export default function Closing({ onShare, onReplay, onSong }) {
           <span className="block text-3xl text-champagne">{SENDER}</span>
         </Reveal>
         <Reveal delay={0.5} className="mt-7 flex flex-wrap justify-center gap-4">
-          <GoldButton
-            href={SONG.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onSong}
-            aria-label={`A song for you: ${SONG.title} by ${SONG.artist}, opens YouTube in a new tab`}
-          >
-            <Music2 size={18} aria-hidden="true" />
-            A song for you: {SONG.title}
-          </GoldButton>
           <GoldButton onClick={() => onShare(SHARE_TEXT)}>
             <Share2 size={18} aria-hidden="true" />
             Share this greeting
