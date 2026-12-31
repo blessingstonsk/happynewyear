@@ -4,10 +4,12 @@ const LOOK = {
   glass: 'glass text-warm hover:border-champagne/60',
 }
 
+/** A button, or a link that looks like one when given an `href`. */
 export default function GoldButton({ look = 'solid', className = '', children, ...props }) {
+  const Tag = props.href ? 'a' : 'button'
   return (
-    <button
-      type="button"
+    <Tag
+      type={props.href ? undefined : 'button'}
       className={`group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-3 text-[0.95rem] font-medium transition duration-500 ease-soft hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${LOOK[look]} ${className}`}
       {...props}
     >
@@ -16,6 +18,6 @@ export default function GoldButton({ look = 'solid', className = '', children, .
         className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/40 blur-md transition-transform duration-1000 ease-soft group-hover:translate-x-[600%]"
       />
       <span className="relative inline-flex items-center gap-3">{children}</span>
-    </button>
+    </Tag>
   )
 }

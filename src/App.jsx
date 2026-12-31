@@ -27,6 +27,12 @@ export default function App() {
     setMusic(audio.playing)
   }
 
+  // Let the song play on its own, without ours underneath.
+  const onSong = () => {
+    audio.pause()
+    setMusic(false)
+  }
+
   const onEffects = () => setEffects(audio.setEffects(!effects))
 
   const onShare = useCallback(async (text) => {
@@ -62,7 +68,7 @@ export default function App() {
           <Message />
           <Wishes onShare={onShare} />
           <Possibilities />
-          <Closing onShare={onShare} onReplay={onReplay} />
+          <Closing onShare={onShare} onReplay={onReplay} onSong={onSong} />
         </main>
         <GoldDust />
         <CursorGlow />
